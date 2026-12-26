@@ -166,7 +166,7 @@ class ModelTests(unittest.TestCase):
         )
 
     def test_reordered_training_and_ties(self):
-        data = events([START + i for i in range(4)], [42, 23, 10, 11])
+        data = events([START] * 4, [42, 23, 10, 11])
         m = ReliMarkov().fit(data.sample(frac=1, random_state=4))
         self.assertEqual(
             [v for v, _ in m.rank(100, 100, None, "unknown")[0]], [10, 11, 23, 42]
@@ -192,6 +192,62 @@ class ModelTests(unittest.TestCase):
         hits = pd.Series([1, 1, 0])
         self.assertEqual(user_interval([2, 2, 3], hits), [0.0, 1.0])
         self.assertIsNone(user_interval([2, 2, 2], hits))
+
+    def test_seven_day_half_life(self):
+        day = 86_400_000
+        df = events([START, START + 7 * day], authors=[1, 2])
+        model = ReliMarkov().fit(df)
+        self.assertAlmostEqual(model.video_mass[1] / model.video_mass[0], 2)
+        self.assertEqual(model.pairs, 0)
+        with self.assertRaises(ValueError):
+            ReliMarkov(half_life_days=0)
+
+    def test_probability_factorization_and_retrieval(self):
+        m = self.model
+        for user, video, author in [(1, 25, 2), (6, 8000, 2), (9000, 3000, None)]:
+            for k in (1, 5, 20, 100, 500):
+                cp, _, vp, _, _ = m._context(user, video, author, "complete", k)
+                self.assertAlmostEqual(math.fsum(map(cp, m.mass)), 1)
+                for b, videos in m.videos.items():
+                    self.assertAlmostEqual(sum(vp(v) for v in videos), cp(b))
+                ranks, items, _ = m.rank_both(user, video, author, "complete", k)
+                expected = sorted(m.mass, key=lambda b: (-cp(b), -m.creator_pop[b], b))[
+                    :k
+                ]
+                self.assertEqual([b for b, _ in ranks], expected)
+                expected = sorted(m.pop, key=lambda v: (-vp(v), -m.pop[v], v))[:k]
+                self.assertEqual([v for v, _ in items], expected)
+
+    def test_no_creator_shortlist_truncation(self):
+        data = events([START] * 5, [10, 20, 30, 40, 40], [1, 1, 1, 2, 2])
+        model = ReliMarkov().fit(data)
+        creators, videos, _ = model.rank_both(100, 200, None, "unknown", 1)
+        self.assertEqual(creators[0][0], 1)
+        self.assertEqual(videos[0][0], 40)
+
+    def test_new_target_video_known_creator(self):
+        data = events(
+            [START, START + 1, VALID_START, VALID_START + 1],
+            [10, 11, 10, 900],
+            [1, 2, 1, 2],
+        )
+        result, _ = evaluate(data, lambda _: None)
+        self.assertEqual(result["validation"]["hit_count20"], 0)
+        self.assertEqual(result["creator_validation"]["hits_with_unavailable_video"], 1)
+        self.assertEqual(result["creator_validation"]["hit_count20"], 1)
+
+    def test_personalized_weights(self):
+        a = events([START + i for i in range(4)], authors=[1, 1, 2, 3])
+        b = a.copy()
+        b["user_id"] = 42
+        b["author_id"] = [4, 5, 6, 6]
+        b["video_id"] += 100
+        for part in [a, b]:
+            part.loc[:1, "play_time_ms"] = 5000
+        model = ReliMarkov(calibration_strength=1.0)
+        weights = model._evidence(prepare(pd.concat([a, b])))
+        self.assertGreater(weights[0], weights[4])
+        self.assertLess(weights[3], weights[7])
 
     def test_bad_parameters(self):
         with self.assertRaises(ValueError):

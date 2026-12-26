@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "relimarkov"
-version = "2.0.0"
-description = "Watch-aware, hierarchical next-video recommendation"
+version = "2.1.0"
+description = "Creator-first sequential recommendation with personalized reliability and recency weighting"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4"]
 

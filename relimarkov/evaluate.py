@@ -33,6 +33,8 @@ def summarize(frame):
         "users": int(frame.user.nunique()),
         "catalogue_targets": int(frame.in_catalogue.sum()),
         "retrieved100": int(frame["rank"].le(100).sum()),
+        "hit_users20": int(frame.loc[hit, "user"].nunique()),
+        "hit_count5": int(frame["rank"].le(5).sum()),
         "hit_count10": int(frame["rank"].le(10).sum()),
         "hit_count20": int(hit.sum()),
         "hit_rate20": float(hit.mean()),
@@ -50,27 +52,68 @@ def evaluate(raw, progress=print):
     future = prepare(raw.loc[raw.time_ms >= TRAIN_END])
     val = transition_rows(future, VALID_START, END)
     records = []
+    creator_records = []
     example = None
     for i, r in enumerate(val.itertuples(index=False)):
-        if i % 5000 == 0:
+        if i % 500 == 0:
             progress(f"Predicting {i + 1:,} / {len(val):,}")
-        top, mix = model.rank(r.user, r.source, r.author, r.state, k=100)
+        creator_top, top, mix = model.rank_both(
+            r.user, r.source, r.author, r.state, k=100
+        )
         if example is None:
             example = {
                 "state": r.state,
                 "coefficients": mix,
+                "creator_top5": [
+                    {"creator_id": int(b), "probability": p} for b, p in creator_top[:5]
+                ],
                 "top5": [{"video_id": int(v), "probability": p} for v, p in top[:5]],
             }
         # The target is used only here, after ranking.
         rank = next(
             (idx for idx, (v, _) in enumerate(top, 1) if v == r.target), math.inf
         )
+        creator_rank = next(
+            (j for j, (b, _) in enumerate(creator_top, 1) if b == r.target_author),
+            math.inf,
+        )
+        if r.target in model.owner and model.owner[r.target] != r.target_author:
+            raise ValueError("Inconsistent creator for validation video")
         if mix["item"] > 0:
             support = "observed_video_state"
         elif r.source in model.pop:
             support = "known_video_new_state"
         else:
             support = "unseen_video"
+        history = (
+            "seen_by_viewer"
+            if r.target_author in model.users.get(r.user, {})
+            else "other_known_creator"
+            if r.target_author in model.mass
+            else "outside_catalogue"
+        )
+        # A hit may be due entirely to the history distribution. Distinguish
+        # support for this destination from having any outgoing transition.
+        if r.target_author in model.items.get((r.source, r.state), {}):
+            edge = "video_to_target"
+        elif r.target_author in model.authors.get((r.author, r.state), {}):
+            edge = "creator_to_target_only"
+        elif mix["author"] > 0:
+            edge = "other_destinations_only"
+        else:
+            edge = "history_and_prior_only"
+        creator_records.append(
+            (
+                r.user,
+                creator_rank,
+                r.target_author in model.mass,
+                history,
+                r.state,
+                support,
+                r.target in model.pop,
+                edge,
+            )
+        )
         records.append(
             (r.user, rank, r.target in model.pop, support, r.state, r.target_state)
         )
@@ -85,6 +128,34 @@ def evaluate(raw, progress=print):
             "target_watch",
         ],
     )
+    creators = pd.DataFrame(
+        creator_records,
+        columns=[
+            "user",
+            "rank",
+            "in_catalogue",
+            "target_history",
+            "source_watch",
+            "source_support",
+            "video_eligible",
+            "transition_support",
+        ],
+    )
+    creator_metrics = summarize(creators)
+    creator_metrics["user_bootstrap_95_hit20"] = user_interval(
+        creators.user, creators["rank"].le(20)
+    )
+    creator_metrics["hits_with_unavailable_video"] = int(
+        (creators["rank"].le(20) & ~creators.video_eligible).sum()
+    )
+    if not (
+        creator_metrics["hit_count10"]
+        <= creator_metrics["hit_count20"]
+        <= creator_metrics["retrieved100"]
+        <= creator_metrics["catalogue_targets"]
+        <= len(df)
+    ):
+        raise AssertionError("Inconsistent creator ranking counts")
     totals = summarize(df)
     totals["user_bootstrap_95_hit20"] = user_interval(df.user, df["rank"].le(20))
     if not (
@@ -107,8 +178,18 @@ def evaluate(raw, progress=print):
         "catalogue_videos": len(model.pop),
         "smoothing": list(model.strengths),
         "validation": totals,
+        "creator_validation": creator_metrics,
+        "creator_breakdown": {
+            key: {name: summarize(sub) for name, sub in creators.groupby(key)}
+            for key in [
+                "target_history",
+                "source_watch",
+                "source_support",
+                "transition_support",
+            ]
+        },
+        "half_life_days": model.half_life_days,
         "calibration": model.calibration,
-        "elapsed_seconds": round(time.perf_counter() - start, 3),
     }
     for col in ["source_support", "source_watch", "target_watch"]:
         metrics[col] = {name: summarize(sub) for name, sub in df.groupby(col)}
@@ -136,54 +217,54 @@ def evaluate(raw, progress=print):
     metrics["creator_contrast"] = return_contrast(
         anchors.loc[keep], labels[keep.to_numpy()]
     )
+    metrics["elapsed_seconds"] = round(time.perf_counter() - start, 3)
     return metrics, example
 
 
 def describe(result, mode):
-    t = result["validation"]
-    n = t["queries"]
-    hits = t["hit_count20"]
-    lines = ["ReliMarkov 2.0 | " + mode, ""]
+    lines = ["ReliMarkov 2.1 | " + mode, ""]
     if mode.startswith("SYNTHETIC"):
-        lines.append(
-            "Generated software demonstration. These numbers are not KuaiRand results."
-        )
-    lines.extend(
-        [
-            f"Training transitions: {result['training_pairs']:,}",
-            f"Validation queries: {n:,} from {t['users']:,} users",
-            f"Targets outside the catalogue: {n - t['catalogue_targets']:,}",
-            f"Eligible targets missing from Top 100: {t['catalogue_targets'] - t['retrieved100']:,}",
-            f"Targets at ranks 21 to 100: {t['retrieved100'] - hits:,}",
-            f"Top-20 hits: {hits:,} / {n:,} ({hits / n:.5%})",
-            f"MRR@20: {t['mrr20']:.7f}   NDCG@20: {t['ndcg20']:.7f}",
-        ]
-    )
-    interval = t["user_bootstrap_95_hit20"]
-    if interval:
-        lines.append(f"User bootstrap interval: [{interval[0]:.5%}, {interval[1]:.5%}]")
-    if hits < 10:
-        lines.append(
-            "Very few hits. A narrow or zero-width interval can be misleading."
-        )
-    for label, key in [
-        ("Source watch state", "source_watch"),
-        ("Source evidence", "source_support"),
+        lines.append("Generated example only. This is not a KuaiRand result.")
+    lines.append(f"Training transitions: {result['training_pairs']:,}")
+    for name, key in [
+        ("Next creator (primary)", "creator_validation"),
+        ("Next video (secondary)", "validation"),
     ]:
-        lines.extend(["", label + "                Hits@20 / queries"])
-        for name, row in result[key].items():
-            lines.append(f"{name:<30} {row['hit_count20']:>6,} / {row['queries']:,}")
-    lines.extend(
-        [
-            "",
-            "This run measures one model. It cannot establish superiority over another method.",
-        ]
+        t = result[key]
+        n = t["queries"]
+        hits = t["hit_count20"]
+        lines.extend(
+            [
+                "",
+                name,
+                f"{n:,} queries from {t['users']:,} users",
+                f"Targets in training: {t['catalogue_targets']:,} / {n:,}",
+                f"Top-100 hits: {t['retrieved100']:,}",
+                f"Top-20 hits: {hits:,} / {n:,} ({hits / n:.5%}) from {t['hit_users20']} users",
+                f"Hits at 5 and 10: {t['hit_count5']} and {t['hit_count10']}",
+                f"MRR@20: {t['mrr20']:.7f}   NDCG@20: {t['ndcg20']:.7f}",
+            ]
+        )
+        interval = t["user_bootstrap_95_hit20"]
+        if hits == 0:
+            lines.append(
+                "No observed hits. The bootstrap cannot estimate uncertainty here."
+            )
+        elif interval:
+            lines.append(
+                f"95% user bootstrap interval: [{interval[0]:.5%}, {interval[1]:.5%}]"
+            )
+    lines.append("\nCreator hits by viewer history (diagnostic only)")
+    for name, row in result["creator_breakdown"]["target_history"].items():
+        lines.append(f"{name:<25} {row['hit_count20']:>6,} / {row['queries']:,}")
+    lines.append(
+        "One model was evaluated. Creator and video hits answer different questions."
     )
     lines.extend(
         [
             "",
             "24-hour return to the same creator on a later timestamp",
-            "Watch state     Estimated   Observed    Eligible events",
+            "Watch state        Pooled   Observed    Eligible events",
         ]
     )
     for key, v in result["validation_creator_return_24h"].items():

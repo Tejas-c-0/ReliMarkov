@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0"
-title ReliMarkov 2.0
+title ReliMarkov 2.1
 echo 1. Generated example
 echo 2. Local KuaiRand-1K data
 choice /C 12 /M "Select one"
@@ -15,9 +15,10 @@ set "DATA=%CD%\data"
 
 if not "%~1"=="" set "DATA=%~f1"
 if exist "%DATA%\video_features_basic_1k.csv" goto python
+if exist "%DATA%\item_features_mapped.csv" goto python
 set /p "DATA=Paste the path to the folder with your KuaiRand CSVs: "
 set "DATA=%DATA:"=%"
-if not exist "%DATA%\video_features_basic_1k.csv" goto fail
+if not exist "%DATA%\video_features_basic_1k.csv" if not exist "%DATA%\item_features_mapped.csv" goto fail
 :python
 if not exist ".venv\Scripts\python.exe" (
     where py >nul 2>&1
@@ -38,7 +39,11 @@ if errorlevel 1 (
 if "%MODE%"=="demo" (
     "%PY%" -u -m relimarkov --demo
 ) else (
-    "%PY%" -u -m relimarkov --data "%DATA%"
+    if exist "%DATA%\video_features_basic_1k.csv" (
+        "%PY%" -u -m relimarkov --data "%DATA%"
+    ) else (
+        "%PY%" -u -m relimarkov --data "%DATA%" --metadata "%DATA%\item_features_mapped.csv"
+    )
 )
 if errorlevel 1 goto fail
 echo Finished. Check the folder printed above.

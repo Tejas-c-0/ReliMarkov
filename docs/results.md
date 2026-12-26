@@ -1,56 +1,72 @@
-# Can viewing behaviour predict the next video?
+# What predicts the next creator?
 
-**Exploratory evaluation of ReliMarkov 2.0 on KuaiRand-1K**
+**ReliMarkov 2.1 · Exploratory KuaiRand-1K validation**
 
-The logged watch state was associated with later exposure to the same creator. Predicting the exact next video remained difficult. Across 2,907 eligible validation queries from 458 users, the model returned the actual next video twice in its first 100 recommendations and never in its first 20.
+Of 2,907 queries, 104 placed the correct creator in the Top 20. All 104 were creators the viewer had encountered during training. **Only one of those hits had a matching transition to that creator in the training tables.** This makes viewer history an important explanation for the result. The study does not establish that the Markov component improves accuracy.
 
-[Model and derivation](method.md) · [Experiment protocol and input checksums](reproduce.md) · [Aggregate data](results/kuairand.json)
+[Aggregate results](results/kuairand.json) · [Mathematical model](method.md) · [Reproduction steps](reproduce.md) · [Version 2.0 study](https://github.com/Tejas-c-0/ReliMarkov/blob/9f4bb90d9c20073be0f75fdf2bbfec147b918f6e/docs/results.md)
 
-## 1. Did the watch patterns carry information?
+## 1. One model, two prediction tasks
 
-The reliability calculation estimates how frequently a user encounters a creator again at a **strictly later timestamp within 24 hours**. A replay of the same video can count. Several videos recorded at the same instant cannot establish a return. The model uses the resulting rates to weight historical evidence.
+A query asks for the creator and the exact video of the next logged event. The model ranks both before seeing either answer. Each outcome uses all 2,907 queries from 458 viewers. If a target is absent from training, that prediction counts as a miss.
 
-The following check covers 866,875 validation exposures with a full day of follow-up. It includes tied events because this particular question does not require knowing which video came first at one timestamp. The estimated column averages training cell estimates over the validation events in each row.
+| Measure | Next creator | Exact next video |
+|---|---:|---:|
+| Training catalogue size | 701,610 | 1,857,582 |
+| Targets in the training catalogue | 2,406 (82.77%) | 805 (27.69%) |
+| Top-5 hits | 41 | 0 |
+| Top-10 hits | 69 | 0 |
+| Top-20 hits | 104 | 0 |
+| Top-100 hits | 262 | 3 |
+| Hit@20 | 3.58% | 0.00% |
+| MRR@20 | 0.00880 | 0 |
+| NDCG@20 | 0.01462 | 0 |
+| Viewers with a Top-20 hit | 65 | 0 |
 
-| Source watch state | Eligible events | Later creator encounters | Estimated rate | Observed rate |
-|---|---:|---:|---:|---:|
-| Complete | 159,252 | 19,605 | 12.84% | 12.31% |
-| Partial | 239,199 | 25,327 | 10.94% | 10.59% |
-| Short | 397,114 | 40,024 | 10.67% | 10.08% |
-| Unknown | 71,310 | 4,785 | 6.27% | 6.71% |
+The descriptive 95% user bootstrap interval for creator Hit@20 is **2.82%–4.62%**. An all-zero video bootstrap cannot estimate uncertainty when no viewer contributed a hit. The raw output stores the degenerate interval for reproducibility.
 
-The observed complete-minus-short difference was **2.23 percentage points**. Resampling the same 975 users for both watch states gave a descriptive 95% interval of **1.68 to 2.80 points** (1,000 user-cluster draws, seed 42). This calculation weights each event equally. Among the 959 users who had both types of play, the mean of the individual differences was **2.75 points** when each user counted equally. This contrast was explored after the first results were seen.
+**Why can a creator hit coexist with a video miss?** For 91 of the 104 creator hits, the correct next video had never appeared in training. For the remaining 13, the video was eligible but did not rank in the Top 20. A change from predicting a video to predicting its creator changes the task. These two percentages cannot measure improvement over version 2.0.
 
-The feed policy, viewer activity, video duration and creator popularity can influence these percentages. A later encounter could be chosen by the platform. These observational results do not show that watching a video to completion causes someone to return, or that the weights improve next-video accuracy.
+## 2. Where did the creator hits come from?
 
-## 2. Where did the next-video predictions fail?
-
-| Outcome for the correct next video | Queries |
-|---|---:|
-| Outside the training catalogue | 2,102 |
-| In the catalogue but below the first 100 positions | 803 |
-| Ranked 21 to 100 | 2 |
-| Ranked 1 to 20 | 0 |
-| **All queries** | **2,907** |
-
-The training catalogue contained 1,857,582 videos by 701,610 creators. Only 805 validation targets were present. Even a perfect ranking restricted to that catalogue could reach at most **27.69%** of the queries. Among all queries, Hit@10, Hit@20, MRR@20 and NDCG@20 were zero. The all-zero bootstrap interval in the raw output is degenerate because no resampled user contributed a hit. It cannot rule out a nonzero population hit rate.
-
-| Source evidence available before prediction | Queries | Target in catalogue | Top-100 hits |
+| Actual next creator's history | Queries | Hits at 20 | Hit@20 |
 |---|---:|---:|---:|
-| Same video and watch state had training successors | 26 | 11 | 1 |
-| Seen video, no successors in this watch state | 752 | 332 | 0 |
-| Unseen source video | 2,129 | 462 | 1 |
+| Seen by this viewer in training | 975 | 104 | 10.67% |
+| Seen only by other viewers | 1,431 | 0 | 0% |
+| Outside the training catalogue | 501 | 0 | 0% |
 
-The model produced lists for every row. Direct state-specific evidence was available for only 26 queries. A future study should examine catalogue freshness and learn from timestamp groups without imposing an order within a group.
+The subgroup with a 10.67% hit rate is defined by the eventual target. It cannot be selected in advance. The overall rate is 3.58%. All 262 Top-100 hits also came from the familiar-creator subgroup.
 
-## 3. Why the two analyses have different sample sizes
+### Was the observed next creator supported by a learned transition?
 
-Of 4,961,137 training events, only 73,649 had a timestamp unique for that user. Of 1,161,459 validation events, 14,971 met that condition. Predicting an exact next video requires two consecutive, unambiguous events within 30 minutes. This left 17,842 training transitions and 2,907 validation queries. The remaining users and viewing contexts may differ markedly from this small subset.
+After scoring, we checked whether the actual next creator occurred in either transition row for the source and its watch state. The following categories are mutually exclusive, in order of precedence.
 
-The [initial pilot](results/pilot.json) used unique timestamps for the return proxy and transition destinations for user histories. It obtained zero Top-20 hits and three Top-100 hits. After identifying how many events shared timestamps, we used all training exposures for user history and counted creator returns only across distinct times. The revised run still had zero Top-20 hits and had two Top-100 hits. The revision retained more behavioural information but showed no ranking gain. Both runs used the same validation period. We report the development history to make that reuse explicit.
+| Evidence available in training | Queries | Top-20 creator hits |
+|---|---:|---:|
+| Source video and state led to the actual creator | 0 | 0 |
+| Source creator and state led to the actual creator | 1 | 1 |
+| Matching rows led only to other creators | 468 | 15 |
+| Neither row had successors | 2,438 | 88 |
 
-## 4. What remains open
+For 88 hits, the model relied entirely on the viewer profile and global prior. For another 15, transition weights could promote competitors but supplied no direct evidence for the correct creator. Even the one matching transition cannot show that the transition caused the hit. A matched comparison with the same viewer profile and no transition terms is needed to isolate their contribution.
 
-This is a single-model exploratory study. The held-out May 4–8 window was excluded from outcome parsing and scoring. Testing a comparative claim would require a locked protocol, comparable candidate universes, an adequately powered evaluation and a separate comparison. The earlier click-filtered experiment uses different sequences and denominators. Its hit rates cannot be treated as a matched baseline.
+### What happened after different watch states?
 
-The strongest claim supported here is descriptive. Creator re-exposure rates differed across watch states, while the exact next-video task had little usable sequential evidence. No novel algorithm, causal effect or improvement over prior work has been established.
+| Current play | Queries | Top-20 creator hits | Hit@20 |
+|---|---:|---:|---:|
+| Complete | 328 | 11 | 3.35% |
+| Partial | 673 | 33 | 4.90% |
+| Short | 1,664 | 51 | 3.06% |
+| Unknown | 242 | 9 | 3.72% |
+
+These are descriptive subsets with different users, videos and catalogue availability. They cannot establish that a watch state causes higher accuracy.
+
+## 3. A separate behavioural question
+
+On 866,875 validation exposures with a full 24-hour follow-up, 12.31% of complete plays and 10.08% of short plays were followed by a later encounter with the same creator. The observed difference was 2.23 percentage points, with a user bootstrap interval of 1.68–2.80 points. The same video can reappear. This measures repeated exposure under the platform's policy. The next-creator task allows any creator and asks only about the immediately following event.
+
+## 4. Limits and reproducibility
+
+The ranking analysis uses 17,842 training transitions. Only 73,649 of 4,961,137 training events and 14,971 of 1,161,459 validation events had unique timestamps for their viewer. We require consecutive unique events within 30 minutes for an ordered transition. Tied exposures still contribute to unordered user histories, popularity and creator-return estimates. Results may not generalize to ambiguous batches.
+
+The validation period had already been inspected before selecting this research direction. We did not score the held-out May 4–8 outcomes. We reran the same fitted specification after adding the transition-support diagnostic. All shared output fields matched apart from elapsed time. The model was evaluated without a competing method or hyperparameter search. A future confirmatory run should freeze the protocol before using independent data.
