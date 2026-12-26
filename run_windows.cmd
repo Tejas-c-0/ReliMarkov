@@ -1,0 +1,50 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+cd /d "%~dp0"
+title ReliMarkov 2.0
+echo 1. Generated example
+echo 2. Local KuaiRand-1K data
+choice /C 12 /M "Select one"
+if errorlevel 3 goto fail
+if errorlevel 2 goto data
+set "MODE=demo"
+goto python
+:data
+set "MODE=real"
+set "DATA=%CD%\data"
+
+if not "%~1"=="" set "DATA=%~f1"
+if exist "%DATA%\video_features_basic_1k.csv" goto python
+set /p "DATA=Paste the path to the folder with your KuaiRand CSVs: "
+set "DATA=%DATA:"=%"
+if not exist "%DATA%\video_features_basic_1k.csv" goto fail
+:python
+if not exist ".venv\Scripts\python.exe" (
+    where py >nul 2>&1
+    if errorlevel 1 (
+        python -m venv .venv
+    ) else (
+        py -3 -m venv .venv
+    )
+    if errorlevel 1 goto fail
+)
+set "PY=.venv\Scripts\python.exe"
+"%PY%" -c "import numpy,pandas" >nul 2>&1
+if errorlevel 1 (
+    echo Installing NumPy and pandas into the local virtual environment.
+    "%PY%" -m pip install "numpy>=1.26,<3" "pandas>=2.2,<4"
+    if errorlevel 1 goto fail
+)
+if "%MODE%"=="demo" (
+    "%PY%" -u -m relimarkov --demo
+) else (
+    "%PY%" -u -m relimarkov --data "%DATA%"
+)
+if errorlevel 1 goto fail
+echo Finished. Check the folder printed above.
+pause
+exit /b 0
+:fail
+echo Check the message above, your Python installation and the CSV folder.
+pause
+exit /b 1
