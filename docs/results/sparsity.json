@@ -1,0 +1,573 @@
+{
+  "dataset": "KuaiRand-1K standard logs, tab 1",
+  "target": "next logged exposure in an eligible ordered pair",
+  "training_pairs": 17842,
+  "queries": 2907,
+  "users": 458,
+  "users_by_training_pairs": {
+    "1-9": 240,
+    "100+": 18,
+    "10-99": 163,
+    "0": 37
+  },
+  "single_query_users": 185,
+  "largest_user_queries": 633,
+  "exclude_zero_tag": true,
+  "training_tag_count": 48,
+  "training_missing_tags": {
+    "source": 233,
+    "target": 225,
+    "either": 449
+  },
+  "validation_missing_tags": {
+    "source": 48,
+    "target": 43,
+    "either": 88
+  },
+  "same_watch_state": {
+    "video_to_video": {
+      "training_edges": 17836,
+      "any": 26,
+      "any_rate": 0.008943928448572412,
+      "users_with_any": 12,
+      "correct": 0,
+      "correct_rate": 0.0,
+      "users_with_correct": 0,
+      "correct_supported_by_another_viewer": 0,
+      "most_correct_from_one_viewer": 0,
+      "expected_correct_global_shuffle": 0.0,
+      "expected_correct_within_viewer_shuffle": 0.0,
+      "excess_rate_over_within_viewer_shuffle": 0.0,
+      "excess_rate_user_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 6,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 9,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 11,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "0": {
+          "queries": 57,
+          "any": 0,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    },
+    "creator_to_creator": {
+      "training_edges": 17832,
+      "any": 469,
+      "any_rate": 0.1613347093223254,
+      "users_with_any": 134,
+      "correct": 1,
+      "correct_rate": 0.0003439972480220158,
+      "users_with_correct": 1,
+      "correct_supported_by_another_viewer": 1,
+      "most_correct_from_one_viewer": 1,
+      "expected_correct_global_shuffle": 0.07223942208462332,
+      "expected_correct_within_viewer_shuffle": 0.7227159194113684,
+      "excess_rate_over_within_viewer_shuffle": 9.538496064280413e-05,
+      "excess_rate_user_bootstrap_95": [
+        -0.0003879221109810444,
+        0.0008847054261325371
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 70,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 242,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.09773906977698445
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 150,
+          "correct": 1,
+          "expected_correct_within_viewer_shuffle": 0.6249768496343838
+        },
+        "0": {
+          "queries": 57,
+          "any": 7,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    },
+    "tag_to_tag": {
+      "training_edges": 3651,
+      "any": 2859,
+      "any_rate": 0.9834881320949432,
+      "users_with_any": 456,
+      "correct": 2713,
+      "correct_rate": 0.9332645338837289,
+      "users_with_correct": 440,
+      "correct_supported_by_another_viewer": 2650,
+      "most_correct_from_one_viewer": 596,
+      "expected_correct_global_shuffle": 2686.291365669075,
+      "expected_correct_within_viewer_shuffle": 2707.1958570759393,
+      "excess_rate_over_within_viewer_shuffle": 0.0019966091930033267,
+      "excess_rate_user_bootstrap_95": [
+        -0.0026640752537896934,
+        0.005477057389764236
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 613,
+          "correct": 580,
+          "expected_correct_within_viewer_shuffle": 578.794918690839
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 1211,
+          "correct": 1153,
+          "expected_correct_within_viewer_shuffle": 1151.8925934862061
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 978,
+          "correct": 928,
+          "expected_correct_within_viewer_shuffle": 925.0083448989004
+        },
+        "0": {
+          "queries": 57,
+          "any": 57,
+          "correct": 52,
+          "expected_correct_within_viewer_shuffle": 51.5
+        }
+      }
+    },
+    "video_to_creator": {
+      "training_edges": 17836,
+      "any": 26,
+      "any_rate": 0.008943928448572412,
+      "users_with_any": 12,
+      "correct": 0,
+      "correct_rate": 0.0,
+      "users_with_correct": 0,
+      "correct_supported_by_another_viewer": 0,
+      "most_correct_from_one_viewer": 0,
+      "expected_correct_global_shuffle": 0.0020639834881320948,
+      "expected_correct_within_viewer_shuffle": 0.00909090909090909,
+      "excess_rate_over_within_viewer_shuffle": -3.127247709291053e-06,
+      "excess_rate_user_bootstrap_95": [
+        -1.0792852265408248e-05,
+        0.0
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 6,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 9,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.00909090909090909
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 11,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "0": {
+          "queries": 57,
+          "any": 0,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    },
+    "tag_to_creator": {
+      "training_edges": 20496,
+      "any": 2859,
+      "any_rate": 0.9834881320949432,
+      "users_with_any": 456,
+      "correct": 93,
+      "correct_rate": 0.03199174406604747,
+      "users_with_correct": 52,
+      "correct_supported_by_another_viewer": 61,
+      "most_correct_from_one_viewer": 27,
+      "expected_correct_global_shuffle": 60.914000687994495,
+      "expected_correct_within_viewer_shuffle": 83.76313062759931,
+      "excess_rate_over_within_viewer_shuffle": 0.003177457644444682,
+      "excess_rate_user_bootstrap_95": [
+        -0.0031319267545519077,
+        0.008110846810080282
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 613,
+          "correct": 15,
+          "expected_correct_within_viewer_shuffle": 16.814985446769143
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 1211,
+          "correct": 45,
+          "expected_correct_within_viewer_shuffle": 34.766592272282956
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 978,
+          "correct": 33,
+          "expected_correct_within_viewer_shuffle": 32.18155290854727
+        },
+        "0": {
+          "queries": 57,
+          "any": 57,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    },
+    "tag_to_video": {
+      "training_edges": 20989,
+      "any": 2859,
+      "any_rate": 0.9834881320949432,
+      "users_with_any": 456,
+      "correct": 2,
+      "correct_rate": 0.0006879944960440316,
+      "users_with_correct": 2,
+      "correct_supported_by_another_viewer": 2,
+      "most_correct_from_one_viewer": 1,
+      "expected_correct_global_shuffle": 1.8747850017199863,
+      "expected_correct_within_viewer_shuffle": 1.3680886499363418,
+      "excess_rate_over_within_viewer_shuffle": 0.0002173757654157751,
+      "excess_rate_user_bootstrap_95": [
+        -0.0001875239625032017,
+        0.0009813781808120817
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 613,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 1211,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.2889212420018106
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 978,
+          "correct": 2,
+          "expected_correct_within_viewer_shuffle": 1.0791674079345321
+        },
+        "0": {
+          "queries": 57,
+          "any": 57,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    }
+  },
+  "ignore_watch_state": {
+    "video_to_video": {
+      "training_edges": 17835,
+      "any": 42,
+      "any_rate": 0.014447884416924664,
+      "users_with_any": 23,
+      "correct": 0,
+      "correct_rate": 0.0,
+      "users_with_correct": 0,
+      "correct_supported_by_another_viewer": 0,
+      "most_correct_from_one_viewer": 0,
+      "expected_correct_global_shuffle": 0.0,
+      "expected_correct_within_viewer_shuffle": 0.0,
+      "excess_rate_over_within_viewer_shuffle": 0.0,
+      "excess_rate_user_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 12,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 10,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 20,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "0": {
+          "queries": 57,
+          "any": 0,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    },
+    "creator_to_creator": {
+      "training_edges": 17828,
+      "any": 695,
+      "any_rate": 0.239078087375301,
+      "users_with_any": 188,
+      "correct": 1,
+      "correct_rate": 0.0003439972480220158,
+      "users_with_correct": 1,
+      "correct_supported_by_another_viewer": 1,
+      "most_correct_from_one_viewer": 1,
+      "expected_correct_global_shuffle": 0.14895080839353286,
+      "expected_correct_within_viewer_shuffle": 0.9791149502332703,
+      "excess_rate_over_within_viewer_shuffle": 7.184399644557849e-06,
+      "excess_rate_user_bootstrap_95": [
+        -0.00047064256216437,
+        0.0007899234603332282
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 130,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 339,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.26322900968979546
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 216,
+          "correct": 1,
+          "expected_correct_within_viewer_shuffle": 0.7158859405434749
+        },
+        "0": {
+          "queries": 57,
+          "any": 10,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    },
+    "tag_to_tag": {
+      "training_edges": 1516,
+      "any": 2859,
+      "any_rate": 0.9834881320949432,
+      "users_with_any": 456,
+      "correct": 2792,
+      "correct_rate": 0.9604403164774682,
+      "users_with_correct": 451,
+      "correct_supported_by_another_viewer": 2772,
+      "most_correct_from_one_viewer": 608,
+      "expected_correct_global_shuffle": 2786.6934984520126,
+      "expected_correct_within_viewer_shuffle": 2793.690579749777,
+      "excess_rate_over_within_viewer_shuffle": -0.0005815547814850511,
+      "excess_rate_user_bootstrap_95": [
+        -0.0038614659950625416,
+        0.002191590328488444
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 613,
+          "correct": 599,
+          "expected_correct_within_viewer_shuffle": 600.3339989759345
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 1211,
+          "correct": 1183,
+          "expected_correct_within_viewer_shuffle": 1183.4020275001049
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 978,
+          "correct": 954,
+          "expected_correct_within_viewer_shuffle": 953.9545532737465
+        },
+        "0": {
+          "queries": 57,
+          "any": 57,
+          "correct": 56,
+          "expected_correct_within_viewer_shuffle": 56.0
+        }
+      }
+    },
+    "video_to_creator": {
+      "training_edges": 17835,
+      "any": 42,
+      "any_rate": 0.014447884416924664,
+      "users_with_any": 23,
+      "correct": 0,
+      "correct_rate": 0.0,
+      "users_with_correct": 0,
+      "correct_supported_by_another_viewer": 0,
+      "most_correct_from_one_viewer": 0,
+      "expected_correct_global_shuffle": 0.002407980736154111,
+      "expected_correct_within_viewer_shuffle": 0.00909090909090909,
+      "excess_rate_over_within_viewer_shuffle": -3.127247709291053e-06,
+      "excess_rate_user_bootstrap_95": [
+        -1.0792852265408248e-05,
+        0.0
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 12,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 10,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.00909090909090909
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 20,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "0": {
+          "queries": 57,
+          "any": 0,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    },
+    "tag_to_creator": {
+      "training_edges": 20052,
+      "any": 2859,
+      "any_rate": 0.9834881320949432,
+      "users_with_any": 456,
+      "correct": 154,
+      "correct_rate": 0.052975576195390436,
+      "users_with_correct": 75,
+      "correct_supported_by_another_viewer": 96,
+      "most_correct_from_one_viewer": 48,
+      "expected_correct_global_shuffle": 110.0013759889921,
+      "expected_correct_within_viewer_shuffle": 150.13729935051663,
+      "excess_rate_over_within_viewer_shuffle": 0.0013287583933551332,
+      "excess_rate_user_bootstrap_95": [
+        -0.006440554080059253,
+        0.007287027710708897
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 613,
+          "correct": 24,
+          "expected_correct_within_viewer_shuffle": 26.462994405973493
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 1211,
+          "correct": 80,
+          "expected_correct_within_viewer_shuffle": 69.10656520062696
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 978,
+          "correct": 50,
+          "expected_correct_within_viewer_shuffle": 54.31773974391633
+        },
+        "0": {
+          "queries": 57,
+          "any": 57,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.25
+        }
+      }
+    },
+    "tag_to_video": {
+      "training_edges": 20960,
+      "any": 2859,
+      "any_rate": 0.9834881320949432,
+      "users_with_any": 456,
+      "correct": 4,
+      "correct_rate": 0.0013759889920880633,
+      "users_with_correct": 4,
+      "correct_supported_by_another_viewer": 4,
+      "most_correct_from_one_viewer": 1,
+      "expected_correct_global_shuffle": 4.108703130374957,
+      "expected_correct_within_viewer_shuffle": 3.5077977529694726,
+      "excess_rate_over_within_viewer_shuffle": 0.00016931621844875383,
+      "excess_rate_user_bootstrap_95": [
+        -0.0010426553162781566,
+        0.001228728125347772
+      ],
+      "by_viewer_training_pairs": {
+        "1-9": {
+          "queries": 619,
+          "any": 613,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        },
+        "100+": {
+          "queries": 1233,
+          "any": 1211,
+          "correct": 2,
+          "expected_correct_within_viewer_shuffle": 0.9663361704119983
+        },
+        "10-99": {
+          "queries": 998,
+          "any": 978,
+          "correct": 2,
+          "expected_correct_within_viewer_shuffle": 2.541461582557476
+        },
+        "0": {
+          "queries": 57,
+          "any": 57,
+          "correct": 0,
+          "expected_correct_within_viewer_shuffle": 0.0
+        }
+      }
+    }
+  },
+  "zero_as_tag_sensitivity": {
+    "tag_to_tag": {
+      "any": 2907,
+      "correct": 2788
+    },
+    "tag_to_creator": {
+      "any": 2907,
+      "correct": 93
+    },
+    "tag_to_video": {
+      "any": 2907,
+      "correct": 2
+    }
+  }
+}

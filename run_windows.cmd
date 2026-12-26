@@ -4,11 +4,16 @@ cd /d "%~dp0"
 title ReliMarkov 2.1
 echo 1. Generated example
 echo 2. Local KuaiRand-1K data
-choice /C 12 /M "Select one"
-if errorlevel 3 goto fail
+echo 3. Transition sparsity audit only (no model)
+set "MODULE=relimarkov"
+choice /C 123 /M "Select one"
+if errorlevel 4 goto fail
+if errorlevel 3 goto audit
 if errorlevel 2 goto data
 set "MODE=demo"
 goto python
+:audit
+set "MODULE=relimarkov.sparsity"
 :data
 set "MODE=real"
 set "DATA=%CD%\data"
@@ -40,9 +45,9 @@ if "%MODE%"=="demo" (
     "%PY%" -u -m relimarkov --demo
 ) else (
     if exist "%DATA%\video_features_basic_1k.csv" (
-        "%PY%" -u -m relimarkov --data "%DATA%"
+        "%PY%" -u -m %MODULE% --data "%DATA%"
     ) else (
-        "%PY%" -u -m relimarkov --data "%DATA%" --metadata "%DATA%\item_features_mapped.csv"
+        "%PY%" -u -m %MODULE% --data "%DATA%" --metadata "%DATA%\item_features_mapped.csv"
     )
 )
 if errorlevel 1 goto fail

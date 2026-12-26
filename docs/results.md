@@ -4,7 +4,7 @@
 
 Of 2,907 queries, 104 placed the correct creator in the Top 20. All 104 were creators the viewer had encountered during training. **Only one of those hits had a matching transition to that creator in the training tables.** This makes viewer history an important explanation for the result. The study does not establish that the Markov component improves accuracy.
 
-[Aggregate results](results/kuairand.json) · [Mathematical model](method.md) · [Reproduction steps](reproduce.md) · [Version 2.0 study](https://github.com/Tejas-c-0/ReliMarkov/blob/9f4bb90d9c20073be0f75fdf2bbfec147b918f6e/docs/results.md)
+[Transition sparsity audit](sparsity.md) · [Aggregate results](results/kuairand.json) · [Mathematical model](method.md) · [Reproduction steps](reproduce.md) · [Version 2.0 study](https://github.com/Tejas-c-0/ReliMarkov/blob/9f4bb90d9c20073be0f75fdf2bbfec147b918f6e/docs/results.md)
 
 ## 1. One model, two prediction tasks
 

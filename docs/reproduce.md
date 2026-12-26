@@ -16,7 +16,7 @@ python -m relimarkov --data "path/to/KuaiRand-1K/data"
 
 ## Exact inputs for the public results
 
-Our run used these public mirrors. Creator identifiers in the mapped file may differ from the original numeric IDs. Only the equality of creator IDs is used. The table's duration and tag columns are ignored. The log files supply the original play time and duration in milliseconds.
+Our run used these public mirrors. Creator identifiers in the mapped file may differ from the original numeric IDs. Only the equality of creator IDs is used. The ranking model ignores the table's duration and tag columns. The separate sparsity audit uses its tag column. The log files supply the original play time and duration in milliseconds.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
@@ -32,6 +32,20 @@ python -m relimarkov --data data --metadata data/item_features_mapped.csv
 ```
 
 The two logs have 11,713,045 records in total. The creator map has 4,371,868 distinct videos and 1,407,475 creators. The first log has 2,119,510 distinct videos. For an identity check only, the earlier training catalogue rule (tab 1, click flag 1, upper time bound only) reproduced 948,911 videos and 388,734 creators with zero unmapped videos. These checks support compatibility. They do not independently verify every individual mapping.
+
+## Run the sparsity audit
+
+Use the same two standard logs and metadata CSV. The audit requires columns `video_id`, `author_id` and `tag` in the metadata. From the project root, run the following command for the pinned mirror inputs.
+
+```bash
+python -m relimarkov.sparsity --data data --metadata data/item_features_mapped.csv
+```
+
+For the original distribution, omit the metadata argument. Windows users can choose option 3 in `run_windows.cmd`. If both metadata files exist in the folder the launcher prefers the original. Use the explicit command above to reproduce the mapped run.
+
+The command prints coverage and writes an aggregate `sparsity.json` in a new directory under `outputs/`. No model is fitted. Compare with the [published JSON](results/sparsity.json) and [audit interpretation](sparsity.md). The recorded run used Python 3.12.16, NumPy 2.3.5 and pandas 2.2.3.
+
+Tags are comma-separated IDs. Empty entries, -1, None, NaN and null are ignored. The default treats zero as missing only for a file called `item_features_mapped.csv`. Override this with `--exclude-zero-tag` or `--no-exclude-zero-tag`. When zero is excluded, the JSON also shows the same-state counts obtained by including it. ID conventions can differ across distributions.
 
 ## Time and inclusion rules
 

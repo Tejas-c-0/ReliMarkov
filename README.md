@@ -4,7 +4,7 @@
 
 Imagine two viewers leaving the same 30-second video. One leaves after two seconds and the other watches it to the end. ReliMarkov treats these as different contexts. It returns a ranked list of creators and a separate list of videos, each with model probabilities.
 
-[Research results](docs/results.md) · [Mathematics and worked example](docs/method.md) · [Reproduce the study](docs/reproduce.md) · [Version 2.0](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.0)
+[Transition audit](docs/sparsity.md) · [Research results](docs/results.md) · [Mathematics and worked example](docs/method.md) · [Reproduce the study](docs/reproduce.md) · [Version 2.0](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.0)
 
 ## What happened on KuaiRand-1K?
 
@@ -16,6 +16,10 @@ Imagine two viewers leaving the same 30-second video. One leaves after two secon
 | Exact next video | 805 | 0 | 0 | 0.00% |
 
 The 95% user bootstrap interval for creator Hit@20 was 2.82%–4.62%. For **91 of the 104 creator hits**, the actual next video was outside the training catalogue. Only **one** creator hit had a matching training transition to that creator. The contribution of the Markov component remains unproven. [Read the results and limitations](docs/results.md).
+
+### Do transitions explain the hits?
+
+At most **one of the 104 creator hits** could have been gained by adding the current transition terms to the same viewer profile. Exact video pairs never repeated across training and validation. A tag match covered 93.33% of queries, but shuffling the next items within each viewer would still cover 93.13% on average. [See the evidence, the mathematical bound and the viewer breakdown](docs/sparsity.md).
 
 ## How the model works
 
@@ -29,7 +33,7 @@ A creator's probability is divided among that creator's videos. A creator with o
 
 ## Run a small example
 
-On Windows, extract the project ZIP, open **run_windows.cmd** and choose **1**. The launcher uses a project-local virtual environment and installs NumPy and pandas if needed. Choose **2** to use the KuaiRand-1K CSV folder (original or mapped metadata).
+On Windows, extract the project ZIP, open **run_windows.cmd** and choose **1**. The launcher uses a project-local virtual environment and installs NumPy and pandas if needed. Choose **2** to use the KuaiRand-1K CSV folder (original or mapped metadata). Choose **3** for the [sparsity audit](docs/reproduce.md#run-the-sparsity-audit) without training a model.
 
 From a terminal with Python 3.10 or later, run the following commands in the repository root. The demonstration generates its own data.
 
@@ -67,6 +71,7 @@ The creator list contains creator IDs and probabilities. The video list contains
 | File | What to look for |
 |---|---|
 | [events.py](relimarkov/events.py) | Time windows, watch states and handling of tied timestamps |
+| [sparsity.py](relimarkov/sparsity.py) | Transition coverage and the expected matches after shuffling next items within viewers |
 | [model.py](relimarkov/model.py) | Reliability estimates, hierarchical smoothing and exact sparse Top-K search |
 | [evaluate.py](relimarkov/evaluate.py) | Ranking metrics, a user-level bootstrap and a creator-return check |
 | [Tests](tests/test_relimarkov.py) | Probability normalization, time boundaries, unseen items and agreement with exhaustive ranking |
