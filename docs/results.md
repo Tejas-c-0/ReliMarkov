@@ -48,7 +48,7 @@ After scoring, we checked whether the actual next creator occurred in either tra
 | Matching rows led only to other creators | 468 | 15 |
 | Neither row had successors | 2,438 | 88 |
 
-For 88 hits, the model relied entirely on the viewer profile and global prior. For another 15, transition weights could promote competitors but supplied no direct evidence for the correct creator. Even the one matching transition cannot show that the transition caused the hit. A matched comparison with the same viewer profile and no transition terms is needed to isolate their contribution.
+For 88 hits, the model relied entirely on the viewer profile and global prior. For another 15, transition weights could promote competitors but supplied no direct evidence for the correct creator. Even the one matching transition cannot show that the transition caused the hit. The subsequent [paired comparison](tag-ranking.md#creator-top-20-comparison) found one hit gained and two lost when both transition rows were restored.
 
 ### What happened after different watch states?
 

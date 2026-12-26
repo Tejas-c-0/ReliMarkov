@@ -4,7 +4,7 @@
 
 Imagine two viewers leaving the same 30-second video. One leaves after two seconds and the other watches it to the end. ReliMarkov treats these as different contexts. It returns a ranked list of creators and a separate list of videos, each with model probabilities.
 
-[Transition audit](docs/sparsity.md) · [Research results](docs/results.md) · [Mathematics and worked example](docs/method.md) · [Reproduce the study](docs/reproduce.md) · [Version 2.0](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.0)
+[Tag ranking study](docs/tag-ranking.md) · [Transition audit](docs/sparsity.md) · [Research results](docs/results.md) · [Mathematics and worked example](docs/method.md) · [Reproduce the study](docs/reproduce.md) · [Version 2.0](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.0)
 
 ## What happened on KuaiRand-1K?
 
@@ -19,7 +19,11 @@ The 95% user bootstrap interval for creator Hit@20 was 2.82%–4.62%. For **91 o
 
 ### Do transitions explain the hits?
 
-At most **one of the 104 creator hits** could have been gained by adding the current transition terms to the same viewer profile. Exact video pairs never repeated across training and validation. A tag match covered 93.33% of queries, but shuffling the next items within each viewer would still cover 93.13% on average. [See the evidence, the mathematical bound and the viewer breakdown](docs/sparsity.md).
+The paired creator comparison found **one Top-20 hit gained and two lost** by adding transitions. The same viewer profiles and popularity prior had 105 hits without those rows.
+
+The [tag ranking study](docs/tag-ranking.md) tested whether the previous item's tags predict the next exposure beyond viewer history. Pooled MRR was 0.43971 with history, 0.45072 with ordered transitions and 0.44860 with shuffled training order. The ordered-minus-shuffled interval included zero. **The predefined success criterion was not met.**
+
+[Protocol](docs/tag-ranking-protocol.md) · [Training-only selection](docs/results/tag-selection.json) · [Ranking tables and paired intervals](docs/tag-ranking.md) · [Coverage audit](docs/sparsity.md)
 
 ## How the model works
 
