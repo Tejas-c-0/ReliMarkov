@@ -1,5 +1,7 @@
 # Predicting the next timestamp group's tags
 
+> This page records protocol 2. See the [final model amendment and April comparison](group-mixture.md) for C2 and D2.
+
 **April development only.** We fitted the rankers on April 8–16 and selected their settings on April 17–21, 2022 (UTC+8). The release ends on May 8, so the [amended protocol](https://github.com/Tejas-c-0/ReliMarkov/blob/e58d14e8e43bca972cdbdc4c48efbed68a337063/docs/group-tag-protocol.md) reserves May 4–8 for one final test. The second log stayed closed. The refit through May 3 and the final test both await approval.
 
 Each query asks which tags appear in a viewer's next tab-1 group within 30 minutes. Tied videos form a set. At the source timestamp, B, C and D share a history of strictly earlier groups. C and D also receive the current set's tags. No feedback fields enter the predictions.
@@ -51,4 +53,4 @@ python -W error -m relimarkov.group_study --data data --out outputs/group-develo
 
 All 11 [synthetic tests](../tests/test_group_tags.py) passed before selection. They cover future-label and timestamp mutations, strict history cutoffs, input restrictions, tied and repeated videos, missing and unseen tags, the 30-minute boundary, shuffles, viewer weighting, paired intervals and the decision thresholds. Final dates were tested only with synthetic integers.
 
-[Rankers](../relimarkov/group_tags.py) · [Development command](../relimarkov/group_study.py) · [Decision rule](group-tag-protocol.md#5-primary-metric-and-decision)
+[Rankers](../relimarkov/group_tags.py) · [Development command](../relimarkov/group_study.py) · [Protocol 2 decision rule](https://github.com/Tejas-c-0/ReliMarkov/blob/65ef1583b117672b05c8e695ec55a14c53be7117/docs/group-tag-protocol.md#5-primary-metric-and-decision)
