@@ -29,6 +29,8 @@ The [tag ranking study](docs/tag-ranking.md) tested whether the previous item's 
 
 The [first-log timestamp check](docs/timestamps.md) found that only 1.43% of tab-1 events had a unique timestamp for the viewer. Two public copies agree on all 5,055,984 first-log timestamps. The official archive comparison remains open. We do not infer viewing order inside ties.
 
+The [group-tag study](docs/group-development.md) treats all videos at one viewer timestamp as an unordered set. It asks whether the previous group's tags improve prediction of the next group beyond viewer history. The [protocol](docs/group-tag-protocol.md) and April development weights are frozen. The May 4–8 test remains locked.
+
 ## How the model works
 
 | Research objective | Implementation |
