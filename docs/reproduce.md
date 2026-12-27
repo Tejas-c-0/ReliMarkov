@@ -4,6 +4,8 @@ For the four tag rankers, creator ablations and filter counts, use the [ranking 
 
 The original 2.1 experiment uses two standard-policy logs and a video-to-creator lookup. It never reads a random-exposure log, a precomputed test split or a fitted model. Only one recommender is fitted. Keep all data outside version control and follow the dataset authors' terms.
 
+See the [timestamp audit and local archive check](timestamps.md) for the current status of first-log verification.
+
 ## Original distribution
 
 Use [the KuaiRand project](https://kuairand.com/) to obtain KuaiRand-1K. Extract it locally. Point the command at the directory containing the three files below.

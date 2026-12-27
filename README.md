@@ -25,6 +25,10 @@ The [tag ranking study](docs/tag-ranking.md) tested whether the previous item's 
 
 [Protocol](docs/tag-ranking-protocol.md) · [Training-only selection](docs/results/tag-selection.json) · [Ranking tables and paired intervals](docs/tag-ranking.md) · [Coverage audit](docs/sparsity.md)
 
+### Why are so few pairs eligible?
+
+The [first-log timestamp check](docs/timestamps.md) found that only 1.43% of tab-1 events had a unique timestamp for the viewer. Two public copies agree on all 5,055,984 first-log timestamps. The official archive comparison remains open. We do not infer viewing order inside ties.
+
 ## How the model works
 
 | Research objective | Implementation |

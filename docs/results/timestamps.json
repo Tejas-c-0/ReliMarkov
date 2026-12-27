@@ -1,0 +1,78 @@
+{
+  "study_csv_sha256": "355355897a84baa4df26b78b0271bb9a27b127a39cd7aa4a898cf86db0bc1810",
+  "release_verified": false,
+  "star": {
+    "rows": 5055984,
+    "different_rows": 0,
+    "different_by_field": {
+      "user_id": 0,
+      "video_id": 0,
+      "tab": 0,
+      "time_ms": 0
+    }
+  },
+  "first_log_tab_1": {
+    "events": 3286302,
+    "viewers": 962,
+    "groups": 612339,
+    "singleton_events": 46892,
+    "group_sizes": {
+      "1": 46892,
+      "2": 24789,
+      "3": 20889,
+      "4": 25414,
+      "5": 60352,
+      "6": 331323,
+      "7": 87697,
+      "8": 13119,
+      "9": 1676,
+      "10": 172,
+      "11": 16
+    },
+    "extra_rows_with_repeated_video": 5,
+    "groups_with_repeated_video": 1,
+    "aligned_events": {
+      "second": 3434,
+      "minute": 78,
+      "hour": 0
+    }
+  },
+  "raw_text_histogram_matches": true,
+  "study_window_tab_1": {
+    "events": 3284987,
+    "viewers": 962,
+    "groups": 612078,
+    "singleton_events": 46862,
+    "group_sizes": {
+      "1": 46862,
+      "2": 24775,
+      "3": 20881,
+      "4": 25400,
+      "5": 60323,
+      "6": 331191,
+      "7": 87665,
+      "8": 13117,
+      "9": 1676,
+      "10": 172,
+      "11": 16
+    },
+    "extra_rows_with_repeated_video": 5,
+    "groups_with_repeated_video": 1,
+    "aligned_events": {
+      "second": 3434,
+      "minute": 78,
+      "hour": 0
+    }
+  },
+  "group_links": {
+    "adjacent": 611116,
+    "within_30min": 553787,
+    "outside_30min": 57329,
+    "single_to_single": 10074,
+    "single_to_multiple": 16830,
+    "multiple_to_single": 24241,
+    "multiple_to_multiple": 502642
+  },
+  "published_rule_pairs": 10074,
+  "reversal_invariant": true
+}

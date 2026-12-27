@@ -10,6 +10,7 @@ outputs/
 *.parquet
 *.pkl
 *.zip
+*.tar.gz
 *.log
 *.egg-info/
 build/
