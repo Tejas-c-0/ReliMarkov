@@ -1,6 +1,8 @@
 # Reproduce the KuaiRand-1K evaluation
 
-For the four tag rankers, creator ablations and filter counts, use the [ranking study commands](tag-ranking.md#reproduce-the-study).
+For the six group-tag rankers on May 4–8, see the [final evaluation record](group-final.md#reproducibility). The date restrictions below describe the earlier studies.
+
+For the four item-level tag rankers, creator ablations and filter counts, use the [ranking study commands](tag-ranking.md#reproduce-the-study).
 
 The original 2.1 experiment uses two standard-policy logs and a video-to-creator lookup. It never reads a random-exposure log, a precomputed test split or a fitted model. Only one recommender is fitted. Keep all data outside version control and follow the dataset authors' terms.
 

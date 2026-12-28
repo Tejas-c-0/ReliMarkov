@@ -4,9 +4,23 @@
 
 Imagine two viewers leaving the same 30-second video. One leaves after two seconds and the other watches it to the end. ReliMarkov treats these as different contexts. It returns a ranked list of creators and a separate list of videos, each with model probabilities.
 
-[Tag ranking study](docs/tag-ranking.md) · [Transition audit](docs/sparsity.md) · [Research results](docs/results.md) · [Mathematics and worked example](docs/method.md) · [Reproduce the study](docs/reproduce.md) · [Version 2.0](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.0)
+[Final group-tag test](docs/group-final.md) · [Item-level tag study](docs/tag-ranking.md) · [Transition audit](docs/sparsity.md) · [Research results](docs/results.md) · [Mathematics and worked example](docs/method.md) · [Reproduce the study](docs/reproduce.md) · [Version 2.0](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.0)
 
-## What happened on KuaiRand-1K?
+## Does knowing the previous group's tags help?
+
+**Viewer history alone ranked first on the May 4–8 final test.** We predicted the next group's tags for 224,843 pairs from 974 viewers. The frozen mixture combined 80% viewer history with 20% transition prediction when available.
+
+| Model | Equal-viewer NDCG@5 |
+|---|---:|
+| B · Viewer history | 0.545356 |
+| C2 · Ordered mixture | 0.544293 |
+| D2 · Shuffled mixture | 0.543615 |
+
+The mixture lost 0.001063 against history and gained 0.000678 over the shuffled control. Neither reached the required +0.010 improvement. The small benefit of preserving training order did not translate into a better ranking than history alone. The one-time test is complete.
+
+[Six-model results and intervals](docs/group-final.md) · [Frozen protocol](docs/group-tag-protocol.md) · [April selection](docs/group-mixture.md) · [Aggregate JSON](docs/results/group-final.json)
+
+## Earlier creator and video validation
 
 **The model found familiar creators. It struggled with discovery.** Across 2,907 validation queries from 458 viewers, all 104 creator hits in the Top 20 came from viewers who had previously encountered that creator.
 
@@ -29,7 +43,7 @@ The [tag ranking study](docs/tag-ranking.md) tested whether the previous item's 
 
 The [first-log timestamp check](docs/timestamps.md) found that only 1.43% of tab-1 events had a unique timestamp for the viewer. Two public copies agree on all 5,055,984 first-log timestamps. The official archive comparison remains open. We do not infer viewing order inside ties.
 
-The [group-tag study](docs/group-mixture.md) treats all videos at one viewer timestamp as an unordered set. It asks whether the previous group's tags improve prediction of the next group beyond viewer history. April selection chose 80% viewer history and 20% transition prediction when available. The [final protocol](docs/group-tag-protocol.md) and [weights](docs/results/mixture-weights.json) are frozen. The May 4–8 test remains locked.
+The [group-tag study](docs/group-final.md) keeps tied videos together as one unordered set and predicts the tags of the next set within 30 minutes. Its scores measure the platform's recorded exposures. They cannot tell us what a viewer enjoyed.
 
 ## How the model works
 

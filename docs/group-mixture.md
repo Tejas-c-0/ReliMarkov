@@ -2,7 +2,7 @@
 
 KuaiRand often records several videos for one viewer at the same millisecond. We treat those videos as a set. The task is to rank five tags for the next recorded set within 30 minutes. The target describes what the platform showed. It cannot establish what a viewer enjoyed.
 
-**April development only.** The [first comparison](group-development.md) motivated one [final amendment](https://github.com/Tejas-c-0/ReliMarkov/blob/2edba0c5ed81bf4278b508ce4328b7fc21a5a5e3/docs/group-tag-protocol.md) before testing any mixture. We reused April 17–21 to select the weight. The results below are exploratory. No further model changes are permitted. The second log stayed closed. Both the refit through May 3 and the one-time May 4–8 test await approval.
+**April development only.** The [first comparison](group-development.md) motivated one [final amendment](https://github.com/Tejas-c-0/ReliMarkov/blob/2edba0c5ed81bf4278b508ce4328b7fc21a5a5e3/docs/group-tag-protocol.md) before testing any mixture. We reused April 17–21 to select the weight. The results below are exploratory. No further model changes are permitted. The second log stayed closed during development. The [one-time May 4–8 evaluation](group-final.md) followed approval.
 
 ## What changed
 
@@ -36,7 +36,7 @@ C2 ranked highest on these dates. The difference from history was +0.00136. The 
 
 The [aggregate results](results/mixture-development.json) include per-seed means for both shuffled models. We averaged query scores over 50 shared permutations (seeds 31000–31049). We averaged scores within each viewer, then resampled viewers with replacement 10,000 times using seed 42021. Each draw kept the same viewers across methods. The intervals condition on the settings and shuffle draws. They do not account for reusing the selection period.
 
-The [final rule](group-tag-protocol.md#5-primary-metric-and-decision) requires an estimated gain of at least +0.010 and a 95% lower endpoint above zero for each primary contrast, with an informative shuffle. We leave the decision for the reserved period.
+The [final rule](group-tag-protocol.md#5-primary-metric-and-decision) requires an estimated gain of at least +0.010 and a 95% lower endpoint above zero for each primary contrast, with an informative shuffle. The [final report](group-final.md) applies this rule to the reserved period.
 
 ## Reproducing the April freeze
 
