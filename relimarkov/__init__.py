@@ -1,7 +1,7 @@
-"""ReliMarkov 2.1. A creator-first next-video recommender."""
+"""ReliMarkov 3.0. Adaptive tag ranking and creator-first recommendation."""
 
 from .events import watch_state
 from .model import ReliMarkov
 
 __all__ = ["ReliMarkov", "watch_state"]
-__version__ = "2.1.0"
+__version__ = "3.0.0"

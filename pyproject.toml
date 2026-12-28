@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "relimarkov"
-version = "2.1.0"
-description = "Creator-first sequential recommendation with personalized reliability and recency weighting"
+version = "3.0.0"
+description = "Adaptive next-group tag ranking and creator-first recommendation"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4"]
+
+[project.optional-dependencies]
+study = ["pyarrow>=15"]
 
 [project.scripts]
 relimarkov = "relimarkov.__main__:main"
