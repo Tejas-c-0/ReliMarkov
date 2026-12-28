@@ -1,16 +1,21 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0"
-title ReliMarkov 2.1
-echo 1. Generated example
+title ReliMarkov 3.0
+echo 1. Creator ranking example (2.1)
 echo 2. Local KuaiRand-1K data
 echo 3. Transition sparsity audit only (no model)
+echo 4. Adaptive tag ranking example (3.0, no dataset)
 set "MODULE=relimarkov"
-choice /C 123 /M "Select one"
-if errorlevel 4 goto fail
+choice /C 1234 /M "Select one"
+if errorlevel 5 goto fail
+if errorlevel 4 goto adaptive
 if errorlevel 3 goto audit
 if errorlevel 2 goto data
 set "MODE=demo"
+goto python
+:adaptive
+set "MODE=adaptive"
 goto python
 :audit
 set "MODULE=relimarkov.sparsity"
@@ -41,7 +46,9 @@ if errorlevel 1 (
     "%PY%" -m pip install "numpy>=1.26,<3" "pandas>=2.2,<4"
     if errorlevel 1 goto fail
 )
-if "%MODE%"=="demo" (
+if "%MODE%"=="adaptive" (
+    "%PY%" -u -m relimarkov.adaptive_demo
+) else if "%MODE%"=="demo" (
     "%PY%" -u -m relimarkov --demo
 ) else (
     if exist "%DATA%\video_features_basic_1k.csv" (
@@ -51,7 +58,7 @@ if "%MODE%"=="demo" (
     )
 )
 if errorlevel 1 goto fail
-echo Finished. Check the folder printed above.
+echo Finished.
 pause
 exit /b 0
 :fail

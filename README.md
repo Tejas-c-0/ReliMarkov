@@ -1,12 +1,38 @@
-# ReliMarkov 2.1
+# ReliMarkov 3.0
 
-**Predict the next creator, then rank videos from the training catalogue.**
+**Can a short-video ranker learn when to trust transitions?** We rank five tags for the next recorded group of videos. Videos shown at the same millisecond form one set. The model varies the weight of transitions using recent prediction errors, changes in topic mix, history length and available transition evidence.
 
-Imagine two viewers leaving the same 30-second video. One leaves after two seconds and the other watches it to the end. ReliMarkov treats these as different contexts. It returns a ranked list of creators and a separate list of videos, each with model probabilities.
+[Research report](docs/adaptive-results.md) · [Protocol](docs/adaptive-protocol.md) · [Code](relimarkov/adaptive.py) · [Frozen weights](docs/results/adaptive-weights.json) · [Reproduce](docs/adaptive-reproduce.md) · [Version 2.1](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.1)
 
-[Final group-tag test](docs/group-final.md) · [Item-level tag study](docs/tag-ranking.md) · [Transition audit](docs/sparsity.md) · [Research results](docs/results.md) · [Mathematics and worked example](docs/method.md) · [Reproduce the study](docs/reproduce.md) · [Version 2.0](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.0)
+## KuaiRec test result
 
-## Does knowing the previous group's tags help?
+On **518,700 predictions from 1,393 viewers**, the adaptive model improved on all three primary comparisons. **None of the gains reached the required +0.010 NDCG@5.** The simpler variant without recent prediction errors ranked highest. We kept the registered model and reported the negative decision.
+
+| Comparison against the adaptive model (0.413141) | Baseline score | Adaptive gain |
+|---|---:|---:|
+| Viewer history | 0.404461 | +0.008680 |
+| Best fixed weight from calibration | 0.410292 | +0.002849 |
+| Shuffled training order | 0.411425 | +0.001716 |
+| Without recent prediction errors, descriptive | 0.413589 | −0.000448 |
+
+The test covers August 16–September 5, 2020. We used a deterministic one-in-five sample of viewer IDs in the [KuaiRec](https://kuairec.com/) big matrix. This measures logged exposure ranking. It cannot establish viewer satisfaction. [All 11 ranker scores, intervals and limitations](docs/adaptive-results.md) · [Machine-readable results](docs/results/adaptive-final.json)
+
+## Try 3.0 without a dataset
+
+On Windows, extract the repository ZIP, run **run_windows.cmd** and select **4**. In a terminal from the repository root, use the following commands.
+
+```bash
+python -m pip install numpy pandas
+python -m relimarkov.adaptive_demo
+```
+
+The example holds two topic predictions fixed. When transitions have recently lost, the learned rule gives them 5% weight and ranks Sport first. When they have recently won, their weight rises to 40% and Music ranks first. The topics and probabilities are synthetic. The example illustrates one pair of contexts from the calibrated table.
+
+## Earlier studies on KuaiRand
+
+The [2.1 archive](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/v2.1) preserves the previous experiment. The May 4–8, 2022 window was used once and excluded from 3.0. The following sections document earlier models and tasks.
+
+### Does knowing the previous group's tags help?
 
 **Viewer history alone ranked first on the May 4–8 final test.** We predicted the next group's tags for 224,843 pairs from 974 viewers. The frozen mixture combined 80% viewer history with 20% transition prediction when available.
 
@@ -45,7 +71,7 @@ The [first-log timestamp check](docs/timestamps.md) found that only 1.43% of tab
 
 The [group-tag study](docs/group-final.md) keeps tied videos together as one unordered set and predicts the tags of the next set within 30 minutes. Its scores measure the platform's recorded exposures. They cannot tell us what a viewer enjoyed.
 
-## How the model works
+## How the earlier creator model works
 
 | Research objective | Implementation |
 |---|---|
@@ -55,7 +81,7 @@ The [group-tag study](docs/group-final.md) keeps tied videos together as one uno
 
 A creator's probability is divided among that creator's videos. A creator with one very likely video can beat a higher-ranked creator whose probability is spread over many videos. The sparse search preserves both rankings without building a dense transition matrix.
 
-## Run a small example
+## Run the 2.1 creator example
 
 On Windows, extract the project ZIP, open **run_windows.cmd** and choose **1**. The launcher uses a project-local virtual environment and installs NumPy and pandas if needed. Choose **2** to use the KuaiRand-1K CSV folder (original or mapped metadata). Choose **3** for the [sparsity audit](docs/reproduce.md#run-the-sparsity-audit) without training a model.
 
@@ -90,7 +116,7 @@ for seconds in (2, 20):
 
 The creator list contains creator IDs and probabilities. The video list contains video IDs, their creator IDs and joint video probabilities. Probabilities are normalized over the full training catalogue. A five-item list will usually sum to less than one. The model estimates ranking probabilities under a weighted exposure distribution.
 
-## Read the implementation
+## Earlier implementation
 
 | File | What to look for |
 |---|---|
@@ -102,8 +128,8 @@ The creator list contains creator IDs and probabilities. The video list contains
 
 [Earlier experiments](https://github.com/Tejas-c-0/ReliMarkov/tree/archive/pre-2.0) remain available for historical reference.
 
-Run `python -m unittest discover -s tests -v` to check the implementation locally. No dataset is needed for the tests. Generated files stay under `outputs/`. The aggregate ZIP excludes raw event rows and individual prediction examples.
+Install the study dependencies with `python -m pip install ".[study]"`. Run `python -m unittest discover -s tests -v` to check the implementation locally. No dataset is needed for the tests. Generated files stay under `outputs/`.
 
 ## Attribution
 
-This project uses [KuaiRand](https://kuairand.com/) by Gao et al. ([CIKM 2022](https://doi.org/10.1145/3511808.3557624)). The [MIT license](LICENSE) covers this repository's code. Get the data separately from the listed providers.
+Version 3.0 uses [KuaiRec](https://kuairec.com/) by Gao et al. ([CIKM 2022](https://doi.org/10.1145/3511808.3557220)). This project also uses [KuaiRand](https://kuairand.com/) by Gao et al. ([CIKM 2022](https://doi.org/10.1145/3511808.3557624)). The [MIT license](LICENSE) covers this repository's code. Get the data separately from the listed providers.
