@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="400" viewBox="0 0 1100 400" role="img" aria-labelledby="title desc">
+<title id="title">KuaiRec • Gain in NDCG@5 over each control</title>
+<desc id="desc">Three primary gains were positive and below 0.010. The model without recent errors slightly outscored the primary model.</desc>
+<rect width="1100" height="400" fill="#101d36" rx="20"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#eff5ff">
+<text x="32" y="49" font-size="29" font-weight="bold">Adaptive model minus each control</text>
+<text x="32" y="82" font-size="20" fill="#bdcde8">NDCG@5 gain   •   95% paired viewer intervals</text>
+<text x="1054" y="80" text-anchor="end" fill="#ffca80" font-size="20">Primary target +0.010</text>
+<path d="M382.0 101V340" stroke="#bccde7" stroke-width="2" stroke-dasharray="0"/><text x="382.0" y="373" text-anchor="middle" fill="#bdcde8" font-size="19">0.000</text>
+<path d="M484.0 101V340" stroke="#384867" stroke-width="2" stroke-dasharray="0"/><text x="484.0" y="373" text-anchor="middle" fill="#bdcde8" font-size="19">0.002</text>
+<path d="M586.0 101V340" stroke="#384867" stroke-width="2" stroke-dasharray="0"/><text x="586.0" y="373" text-anchor="middle" fill="#bdcde8" font-size="19">0.004</text>
+<path d="M688.0 101V340" stroke="#384867" stroke-width="2" stroke-dasharray="0"/><text x="688.0" y="373" text-anchor="middle" fill="#bdcde8" font-size="19">0.006</text>
+<path d="M790.0 101V340" stroke="#384867" stroke-width="2" stroke-dasharray="0"/><text x="790.0" y="373" text-anchor="middle" fill="#bdcde8" font-size="19">0.008</text>
+<path d="M892.0 101V340" stroke="#ffca80" stroke-width="2" stroke-dasharray="6"/><text x="892.0" y="373" text-anchor="middle" fill="#bdcde8" font-size="19">0.010</text>
+<text x="32" y="138" font-size="23">Viewer history</text>
+<path d="M787.41 130H861.96M787.41 122v16M861.96 122v16" fill="none" stroke="#67ebcb" stroke-width="4"/>
+<circle cx="824.68" cy="130" r="8" fill="#67ebcb" stroke="#101d36" stroke-width="2"/>
+<text x="1060" y="138" font-size="23" font-weight="bold" fill="#67ebcb" text-anchor="end">+0.008680</text>
+<text x="32" y="197" font-size="23">Fixed weight</text>
+<path d="M505.44 189H549.34M505.44 181v16M549.34 181v16" fill="none" stroke="#9daaff" stroke-width="4"/>
+<circle cx="527.29" cy="189" r="8" fill="#9daaff" stroke="#101d36" stroke-width="2"/>
+<text x="1060" y="197" font-size="23" font-weight="bold" fill="#9daaff" text-anchor="end">+0.002849</text>
+<text x="32" y="256" font-size="23">Shuffled order</text>
+<path d="M452.64 248H487.5M452.64 240v16M487.5 240v16" fill="none" stroke="#83d5ff" stroke-width="4"/>
+<circle cx="469.53" cy="248" r="8" fill="#83d5ff" stroke="#101d36" stroke-width="2"/>
+<text x="1060" y="256" font-size="23" font-weight="bold" fill="#83d5ff" text-anchor="end">+0.001716</text>
+<text x="32" y="315" font-size="23">No recent errors*</text>
+<path d="M344.14 307H373.62M344.14 299v16M373.62 299v16" fill="none" stroke="#ff987d" stroke-width="4"/>
+<circle cx="359.15" cy="307" r="8" fill="#ff987d" stroke="#101d36" stroke-width="2"/>
+<text x="1060" y="315" font-size="23" font-weight="bold" fill="#ff987d" text-anchor="end">-0.000448</text>
+</g></svg>
